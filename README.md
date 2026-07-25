@@ -35,3 +35,6 @@ Berikut adalah penjelasan mengenai file utama yang terdapat di dalam repository 
 
 * **fake_quant_gradcam_patch.py**
   Modul untuk mensimulasikan efek kuantisasi INT8 pada model PyTorch (fake quantization). Modul ini memungkinkan pembuatan visualisasi Grad-CAM pada model yang berperilaku seperti model terkuantisasi INT8, karena model TFLite INT8 asli tidak mendukung *backpropagation*.
+
+* **compare_gradcam.py**
+  Skrip Python untuk mengukur tingkat kemiripan visual antara hasil Grad-CAM dari model FP32 dan model INT8 menggunakan metrik evaluasi seperti SSIM, korelasi Spearman, dan IoU. Skrip ini berguna untuk mengevaluasi dampak kuantisasi terhadap fokus prediksi model.
