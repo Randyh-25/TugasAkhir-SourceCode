@@ -38,3 +38,11 @@ Berikut adalah penjelasan mengenai file utama yang terdapat di dalam repository 
 
 * **compare_gradcam.py**
   Skrip Python untuk mengukur tingkat kemiripan visual antara hasil Grad-CAM dari model FP32 dan model INT8 menggunakan metrik evaluasi seperti SSIM, korelasi Spearman, dan IoU. Skrip ini berguna untuk mengevaluasi dampak kuantisasi terhadap fokus prediksi model.
+
+## Tautan Tambahan
+
+* Link repo prototype aplikasi android yang digunakan untuk tes performa:
+  https://github.com/Randyh-25/SolanaScan
+
+* Link google drive yang isinya hasil tes:
+  https://drive.google.com/drive/u/0/folders/1nbBlj3DvuaX3huU6hDX4UJOrqu1vcSsD
