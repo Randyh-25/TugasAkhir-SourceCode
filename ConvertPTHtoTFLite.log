@@ -1,0 +1,164 @@
+(.venv) PS D:\Documents\Semester 8\Tugas Akhir\Dokumen Tugas Akhir LaTex\DataBabIV> python .\ConvertPTHtoTFLite.py 
+Mulai konversi — device: cpu
+Menyiapkan data kalibrasi INT8 dari dataset lokal...
+Mengambil 100 gambar sampel untuk kalibrasi...
+Data kalibrasi tersimpan: 'calib_data.npy' dengan shape (100, 224, 224, 3)
+
+=== Memproses: shufflenetv2 ===
+[torch.onnx] Obtain model graph for `ShuffleNetV2([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `ShuffleNetV2([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+C:\Users\Randy\AppData\Local\Programs\Python\Python311\Lib\copyreg.py:105: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+ONNX dibuat: shufflenetv2.onnx
+Menjalankan onnx2tf untuk konversi dan quantize...
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1783845327.166412    2344 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1783845348.725132    2344 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From D:\Documents\Semester 8\Tugas Akhir\Dokumen Tugas Akhir LaTex\DataBabIV\.venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+Saved artifact at 'shufflenetv2_tflite_out'. The following endpoints are available:
+
+* Endpoint 'serving_default'
+  inputs_0 (POSITIONAL_ONLY): TensorSpec(shape=(1, 224, 224, 3), dtype=tf.float32, name='input')
+Output Type:
+  TensorSpec(shape=(1, 13), dtype=tf.float32, name=None)
+Captures:
+  1885199902352: TensorSpec(shape=(4, 2), dtype=tf.int32, name=None)        
+  1885199902544: TensorSpec(shape=(3, 3, 3, 24), dtype=tf.float32, name=None)
+  1885199903120: TensorSpec(shape=(24,), dtype=tf.float32, name=None)       
+  1885199906192: TensorSpec(shape=(1, 1, 24, 58), dtype=tf.float32, name=None)
+  1885199906768: TensorSpec(shape=(58,), dtype=tf.float32, name=None)       
+  1885181563856: TensorSpec(shape=(4, 2), dtype=tf.int32, name=None)        
+  1885199904848: TensorSpec(shape=(4, 2), dtype=tf.int32, name=None)        
+  1885199907728: TensorSpec(shape=(3, 3, 58, 1), dtype=tf.float32, name=None)
+  1885199905040: TensorSpec(shape=(3, 3, 24, 1), dtype=tf.float32, name=None)
+  1885181563472: TensorSpec(shape=(58,), dtype=tf.float32, name=None)       
+  1885199903696: TensorSpec(shape=(24,), dtype=tf.float32, name=None)       
+  1885199907344: TensorSpec(shape=(1, 1, 58, 58), dtype=tf.float32, name=None)
+  1885199907536: TensorSpec(shape=(1, 1, 24, 58), dtype=tf.float32, name=None)
+  1885199907152: TensorSpec(shape=(58,), dtype=tf.float32, name=None)       
+  1885199905424: TensorSpec(shape=(58,), dtype=tf.float32, name=None)       
+  1885199908496: TensorSpec(shape=(1, 1, 58, 58), dtype=tf.float32, name=None)
+  1885199904464: TensorSpec(shape=(58,), dtype=tf.float32, name=None)       
+  1885242261584: TensorSpec(shape=(3, 3, 58, 1), dtype=tf.float32, name=None)
+  1885199908112: TensorSpec(shape=(58,), dtype=tf.float32, name=None)       
+  1885199908688: TensorSpec(shape=(1, 1, 58, 58), dtype=tf.float32, name=None)
+  1885242261776: TensorSpec(shape=(58,), dtype=tf.float32, name=None)       
+  1885242262928: TensorSpec(shape=(1, 1, 58, 58), dtype=tf.float32, name=None)
+  1885242261968: TensorSpec(shape=(58,), dtype=tf.float32, name=None)       
+  1885242263696: TensorSpec(shape=(3, 3, 58, 1), dtype=tf.float32, name=None)
+  1885242262544: TensorSpec(shape=(58,), dtype=tf.float32, name=None)       
+  1885242263504: TensorSpec(shape=(1, 1, 58, 58), dtype=tf.float32, name=None)
+  1885242263312: TensorSpec(shape=(58,), dtype=tf.float32, name=None)       
+  1885242264464: TensorSpec(shape=(1, 1, 58, 58), dtype=tf.float32, name=None)
+  1885242262736: TensorSpec(shape=(58,), dtype=tf.float32, name=None)       
+  1885242264272: TensorSpec(shape=(3, 3, 58, 1), dtype=tf.float32, name=None)
+  1885242262160: TensorSpec(shape=(58,), dtype=tf.float32, name=None)       
+  1885242264656: TensorSpec(shape=(1, 1, 58, 58), dtype=tf.float32, name=None)
+  1885242264080: TensorSpec(shape=(58,), dtype=tf.float32, name=None)       
+  1885242265808: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242267152: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242268304: TensorSpec(shape=(4, 2), dtype=tf.int32, name=None)        
+  1885242265040: TensorSpec(shape=(4, 2), dtype=tf.int32, name=None)        
+  1885242268688: TensorSpec(shape=(3, 3, 116, 1), dtype=tf.float32, name=None)
+  1885242266192: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1885242268112: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242265424: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242268496: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242267920: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242268880: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242267344: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242269840: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242270224: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242269264: TensorSpec(shape=(3, 3, 116, 1), dtype=tf.float32, name=None)
+  1885242270416: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242266384: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242269072: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242271376: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242270800: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242270992: TensorSpec(shape=(3, 3, 116, 1), dtype=tf.float32, name=None)
+  1885242270032: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242269648: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242271184: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242272336: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242271952: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242272528: TensorSpec(shape=(3, 3, 116, 1), dtype=tf.float32, name=None)
+  1885242271568: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242270608: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242272144: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242272720: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242269456: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242273872: TensorSpec(shape=(3, 3, 116, 1), dtype=tf.float32, name=None)
+  1885242273296: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242271760: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242273680: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242274064: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242273104: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242274256: TensorSpec(shape=(3, 3, 116, 1), dtype=tf.float32, name=None)
+  1885242275024: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242274640: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242263120: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242275984: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242275408: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242275600: TensorSpec(shape=(3, 3, 116, 1), dtype=tf.float32, name=None)
+  1885242272912: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242273488: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242275792: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242276944: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242276560: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242277136: TensorSpec(shape=(3, 3, 116, 1), dtype=tf.float32, name=None)
+  1885242276176: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242275216: TensorSpec(shape=(1, 1, 116, 116), dtype=tf.float32, name=None)
+  1885242276752: TensorSpec(shape=(116,), dtype=tf.float32, name=None)      
+  1885242277712: TensorSpec(shape=(1, 1, 232, 232), dtype=tf.float32, name=None)
+  1885242276368: TensorSpec(shape=(232,), dtype=tf.float32, name=None)      
+  1885244638032: TensorSpec(shape=(4, 2), dtype=tf.int32, name=None)        
+  1885242274832: TensorSpec(shape=(4, 2), dtype=tf.int32, name=None)        
+  1885244638416: TensorSpec(shape=(3, 3, 232, 1), dtype=tf.float32, name=None)
+  1885242277328: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1885244637840: TensorSpec(shape=(232,), dtype=tf.float32, name=None)      
+  1885242277520: TensorSpec(shape=(232,), dtype=tf.float32, name=None)      
+  1885244638224: TensorSpec(shape=(1, 1, 232, 232), dtype=tf.float32, name=None)
+  1885244637648: TensorSpec(shape=(1, 1, 232, 232), dtype=tf.float32, name=None)
+  1885244638608: TensorSpec(shape=(232,), dtype=tf.float32, name=None)      
+  1885244637264: TensorSpec(shape=(232,), dtype=tf.float32, name=None)      
+  1885244639952: TensorSpec(shape=(1, 1, 232, 232), dtype=tf.float32, name=None)
+  1885244639376: TensorSpec(shape=(232,), dtype=tf.float32, name=None)      
+  1885244638992: TensorSpec(shape=(3, 3, 232, 1), dtype=tf.float32, name=None)
+  1885244639184: TensorSpec(shape=(232,), dtype=tf.float32, name=None)      
+  1885244637456: TensorSpec(shape=(1, 1, 232, 232), dtype=tf.float32, name=None)
+  1885244639568: TensorSpec(shape=(232,), dtype=tf.float32, name=None)      
+  1885244638800: TensorSpec(shape=(1, 1, 232, 232), dtype=tf.float32, name=None)
+  1885244641296: TensorSpec(shape=(232,), dtype=tf.float32, name=None)      
+  1885244641104: TensorSpec(shape=(3, 3, 232, 1), dtype=tf.float32, name=None)
+  1885244640912: TensorSpec(shape=(232,), dtype=tf.float32, name=None)      
+  1885244640720: TensorSpec(shape=(1, 1, 232, 232), dtype=tf.float32, name=None)
+  1885244640528: TensorSpec(shape=(232,), dtype=tf.float32, name=None)      
+  1885244642256: TensorSpec(shape=(1, 1, 232, 232), dtype=tf.float32, name=None)
+  1885244639760: TensorSpec(shape=(232,), dtype=tf.float32, name=None)      
+  1885244642448: TensorSpec(shape=(3, 3, 232, 1), dtype=tf.float32, name=None)
+  1885244641488: TensorSpec(shape=(232,), dtype=tf.float32, name=None)      
+  1885244641872: TensorSpec(shape=(1, 1, 232, 232), dtype=tf.float32, name=None)
+  1885244641680: TensorSpec(shape=(232,), dtype=tf.float32, name=None)      
+  1885244643024: TensorSpec(shape=(1, 1, 464, 1024), dtype=tf.float32, name=None)
+  1885244643216: TensorSpec(shape=(1024,), dtype=tf.float32, name=None)     
+  1885244643984: TensorSpec(shape=(1024, 13), dtype=tf.float32, name=None)  
+  1885244642640: TensorSpec(shape=(), dtype=tf.float32, name=None)
+  1885244643600: TensorSpec(shape=(13,), dtype=tf.float32, name=None)       
+
+
+fully_quantize: 0, inference_type: 6, input_inference_type: FLOAT32, output_inference_type: FLOAT32
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+Berhasil: shufflenetv2_int8.tflite
+Perbandingan ukuran shufflenetv2:
+- .pth  : 5.02 MB
+- .tflite: 1.28 MB
+
+Done.
